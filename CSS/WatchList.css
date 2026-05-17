@@ -1,0 +1,159 @@
+/* ================= CSS VARIABLES ================= */
+:root {
+    --primary-teal: #1a3c40;
+    --primary-teal-hover: #122b2e;
+    --accent-gold: #dda842;
+    --accent-gold-hover: #c99330;
+    --bg-light-apple: #f5f5f7;
+    --text-dark: #1d1d1f;
+}
+
+/* ================= BASE STYLES ================= */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--bg-light-apple);
+    overflow-x: hidden;
+}
+
+.text-teal { color: var(--primary-teal) !important; }
+.text-dark-teal { color: var(--primary-teal); }
+.bg-teal { background-color: var(--primary-teal) !important; color: white; }
+.bg-light-apple { background-color: var(--bg-light-apple); }
+.bg-accent-gold { background-color: var(--accent-gold) !important; color: white !important; }
+
+.cursor-pointer { cursor: pointer; }
+.transition-all { transition: all 0.3s ease; }
+.fs-xs { font-size: 0.7rem; }
+.text-shadow { text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+
+/* Text Truncate for Product Titles */
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+    min-height: 2.6rem;
+}
+
+/* ================= HEADER & SEARCH BAR ================= */
+.brand-logo {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+}
+@media (min-width: 992px) { .brand-logo { height: 50px; } }
+
+.search-bar-wrapper { border: 2px solid transparent; }
+.search-bar-wrapper:focus-within {
+    border-color: var(--primary-teal);
+    box-shadow: 0 0 0 4px rgba(26, 60, 64, 0.1) !important;
+}
+
+.nav-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s, color 0.2s;
+}
+.nav-icon:hover { transform: translateY(-2px); }
+.nav-icon:hover i, .nav-icon:hover .nav-label { color: var(--primary-teal) !important; }
+
+/* ================= SECONDARY NAVIGATION ================= */
+.sub-nav { border-top: 1px solid #eee; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; overflow-x: auto; }
+@media (min-width: 992px) { .hide-scrollbar { overflow: visible !important; } }
+
+/* ================= DROPDOWN HOVER LOGIC ================= */
+.dropdown-hover:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+    animation: dropFadeIn 0.3s ease-in-out;
+}
+
+@keyframes dropFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= BUTTONS ================= */
+.btn-teal { background-color: var(--primary-teal); border-color: var(--primary-teal); color: white; transition: all 0.2s ease; }
+.btn-teal:hover { background-color: var(--primary-teal-hover); color: white; transform: translateY(-1px); }
+.btn-outline-teal { border: 1px solid var(--primary-teal); color: var(--primary-teal); transition: all 0.2s ease; }
+.btn-outline-teal:hover { background-color: var(--primary-teal); color: white; }
+.btn-gold { background-color: var(--accent-gold); border-color: var(--accent-gold); color: white; transition: all 0.2s ease; }
+.btn-gold:hover { background-color: var(--accent-gold-hover) !important; color: white !important; transform: translateY(-1px); }
+
+/* ================= HERO SECTION ================= */
+.hero-banner {
+    min-height: 400px;
+    background: url('https://images.unsplash.com/photo-1556909211-36987daffa0e?auto=format&fit=crop&q=80') center/cover no-repeat;
+}
+@media (min-width: 992px) { .hero-banner { min-height: 500px; } }
+.hero-overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to right, rgba(26,60,64,0.9) 0%, rgba(26,60,64,0.3) 100%);
+    border-radius: inherit;
+}
+.animate-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ================= CATEGORIES & PRODUCT CARDS ================= */
+.category-card { transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; }
+.category-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important; }
+.category-img { transition: transform 0.5s ease; }
+.category-card:hover .category-img { transform: scale(1.05); }
+
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 1px solid transparent !important;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08) !important;
+    border-color: rgba(26,60,64,0.1) !important;
+}
+
+.product-img {
+    width: 100%; height: 200px; object-fit: cover; 
+    padding: 0; background-color: transparent; transition: transform 0.5s ease;
+}
+@media (min-width: 1200px) { .product-img { height: 220px; } }
+.product-card:hover .product-img { transform: scale(1.05); }
+
+.view-all-link { transition: color 0.2s; }
+.view-all-link:hover { color: var(--primary-teal-hover) !important; text-decoration: underline !important; }
+
+/* Wishlist Button & Badges */
+.btn-wishlist { transition: all 0.2s ease; opacity: 0.8; }
+.btn-wishlist:hover { transform: scale(1.1); opacity: 1; }
+.btn-wishlist i { transition: color 0.2s ease, transform 0.2s ease; }
+.heart-pop { animation: heartPop 0.3s ease-in-out; }
+@keyframes heartPop { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
+.badge-bounce { animation: badgePop 0.3s ease-in-out; }
+@keyframes badgePop { 0% { transform: scale(1) translate(-50%, -50%); } 50% { transform: scale(1.4) translate(-35%, -35%); } 100% { transform: scale(1) translate(-50%, -50%); } }
+
+/* Fade out scale animation for items being removed */
+.fade-out-scale {
+    animation: fadeOutScale 0.4s ease-out forwards;
+}
+@keyframes fadeOutScale {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.9); }
+}
+
+/* ================= FOOTER ================= */
+.hover-teal { transition: color 0.2s; }
+.hover-teal:hover { color: var(--primary-teal) !important; }
+.footer-link { transition: color 0.2s; }
+.footer-link:hover { color: var(--primary-teal) !important; text-decoration: underline !important; }
+
+/* Desktop Sidebar Fix */
+@media (min-width: 992px) {
+    .filter-sidebar-wrapper {
+        position: sticky !important;
+        top: 90px;
+        height: calc(100vh - 110px) !important;
+    }
+}

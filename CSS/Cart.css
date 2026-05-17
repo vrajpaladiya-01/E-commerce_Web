@@ -1,0 +1,151 @@
+/* ================= CSS VARIABLES ================= */
+:root {
+    --primary-teal: #1a3c40;
+    --primary-teal-hover: #122b2e;
+    --accent-gold: #dda842;
+    --accent-gold-hover: #c99330;
+    --bg-light-apple: #f5f5f7;
+    --text-dark: #1d1d1f;
+}
+
+body.bg-light-apple {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--bg-light-apple);
+    overflow-x: hidden;
+}
+
+/* Utilities */
+.text-teal { color: var(--primary-teal) !important; }
+.bg-teal { background-color: var(--primary-teal) !important; color: white; }
+.bg-accent-gold { background-color: var(--accent-gold) !important; color: white !important; }
+
+.cursor-pointer { cursor: pointer; }
+.transition-all { transition: all 0.3s ease; }
+
+/* Header & Brand */
+.brand-logo { height: 45px; width: auto; object-fit: contain; }
+@media (min-width: 992px) { .brand-logo { height: 50px; } }
+
+.nav-icon { display: flex; flex-direction: column; align-items: center; transition: transform 0.2s, color 0.2s; }
+.nav-icon:hover { transform: translateY(-2px); }
+.nav-icon:hover i, .nav-icon:hover .fw-bold { color: var(--primary-teal) !important; }
+
+/* Input Wrappers */
+.promo-wrapper:focus-within {
+    border-color: var(--primary-teal) !important;
+    box-shadow: 0 0 0 4px rgba(26, 60, 64, 0.1);
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #d2d2d7;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.custom-checkbox:checked {
+    background-color: var(--primary-teal);
+    border-color: var(--primary-teal);
+}
+.custom-checkbox:focus { box-shadow: 0 0 0 3px rgba(26, 60, 64, 0.2); }
+
+/* Cart Item Card - General Layout */
+.cart-item-card {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.04) !important;
+}
+.cart-item-card.selected-card {
+    border-color: rgba(26, 60, 64, 0.3) !important;
+    background-color: #fcfeff !important;
+}
+
+/* AMAZON-STYLE MOBILE LAYOUT SPECIFICS */
+.cart-item-title {
+    font-size: 1.05rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cart-item-img-wrap {
+    width: 120px;
+}
+
+.qty-selector { 
+    border-color: #D5D9D9 !important; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.btn-minus:hover, .btn-plus:hover { background-color: rgba(0,0,0,0.05); }
+.item-qty:focus { outline: none; box-shadow: none; }
+
+.amazon-action-btn {
+    color: #0F1111 !important;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+.amazon-action-btn:hover {
+    color: var(--primary-teal) !important;
+    text-decoration: underline !important;
+}
+
+.action-divider {
+    width: 1px;
+    height: 16px;
+    background-color: #d5d9d9;
+    margin: 0 0.4rem;
+}
+
+/* Checkout Button */
+.btn-teal { background-color: var(--primary-teal); border-color: var(--primary-teal); color: white; transition: all 0.2s; }
+.btn-teal:hover { background-color: var(--primary-teal-hover); color: white; transform: translateY(-2px); }
+.btn-teal:disabled { background-color: #8e9a9b; border-color: #8e9a9b; cursor: not-allowed; opacity: 0.7; transform: none; }
+
+/* Footer Link Hovers */
+.hover-teal:hover { color: var(--primary-teal) !important; }
+.footer-link:hover { color: var(--primary-teal) !important; text-decoration: underline !important; }
+
+/* ================= MOBILE RESPONSIVE OVERRIDES ================= */
+@media (max-width: 767.98px) {
+    .cart-item-card {
+        padding: 1rem !important;
+        border-radius: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-top: 1px solid #e7e7e7 !important;
+        border-bottom: 5px solid #f5f5f7 !important; /* Thick grey line like Amazon app */
+        margin-bottom: 0 !important;
+        box-shadow: none !important;
+    }
+    
+    .cart-item-card.selected-card {
+        background-color: #ffffff !important;
+        border-top-color: #e7e7e7 !important;
+    }
+
+    .select-all-wrapper {
+        border-radius: 0 !important;
+        margin-bottom: 0 !important;
+        box-shadow: none !important;
+        border-bottom: 1px solid #e7e7e7 !important;
+        padding-left: 1rem !important;
+    }
+
+    .cart-item-img-wrap {
+        width: 90px;
+    }
+
+    .cart-item-title {
+        font-size: 0.95rem;
+        line-height: 1.3;
+    }
+    
+    .amazon-action-btn {
+        font-size: 0.8rem;
+    }
+
+    .sticky-order-summary { position: relative !important; top: 0 !important; }
+}

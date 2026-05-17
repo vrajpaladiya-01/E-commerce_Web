@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiva Creation | My Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/UserProfile.css"> 
+</head>
+<body class="bg-light-premium">
+
+    <header class="main-header py-1 py-lg-3 bg-white sticky-top shadow-sm" style="z-index: 1020;">
+        <div class="container-fluid px-2 px-md-4 px-xl-5">
+            <div class="row align-items-center">
+
+                <div class="col-4 col-lg-3 d-flex align-items-center gap-1 gap-md-2">
+                    <button class="btn btn-link text-dark p-0 d-lg-none fs-3 text-decoration-none me-1" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <a href="Home.html" class="text-decoration-none d-flex align-items-center">
+                        <img src="../IMG/HC-Text-Logo.png" alt="Hiva Creation Logo" class="brand-logo">
+                    </a>
+                </div>
+
+                <div class="col-12 col-lg-6 d-none d-lg-flex justify-content-center position-relative">
+                    <div class="input-group border rounded-pill overflow-hidden shadow-sm hover-shadow transition-all bg-light" style="max-width: 650px; width: 100%;">
+                        <span class="input-group-text bg-transparent border-0 ps-4"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" id="profileSearchDesktop" class="form-control border-0 bg-transparent shadow-none py-2 profile-search-input" placeholder="Search orders, wishlist, addresses, settings...">
+                        <button class="btn search-btn-custom fw-medium text-white px-4" type="button">Search</button>
+                    </div>
+                    <div class="search-suggestions-box position-absolute top-100 shadow-lg bg-white rounded-3 p-2 mt-2 w-100 d-none" style="max-width: 650px; z-index: 1050;">
+                        <div class="small text-muted px-2 py-1 border-bottom fw-semibold">Quick Jump To Dashboard Sections</div>
+                        <div class="suggestions-list"></div>
+                    </div>
+                </div>
+
+                <div class="col-8 col-lg-3 d-flex justify-content-end align-items-center gap-3 gap-md-4">
+                    <a href="WatchList.html" class="text-center cursor-pointer position-relative nav-icon text-decoration-none d-none d-lg-block">
+                        <div class="position-relative d-inline-block">
+                            <i class="bi bi-heart text-dark" style="font-size: 1.35rem;"></i>
+                            <span id="wishlistCountBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" style="font-size: 0.55rem; margin-top: 6px; margin-left: 2px;">0</span>
+                        </div>
+                        <div class="fw-bold text-dark d-none d-xl-block mt-1" style="font-size: 0.80rem;">Watchlist</div>
+                    </a>
+                    <a href="UserProfile.html" class="text-center cursor-pointer nav-icon text-decoration-none active" id="profileIconBtn">
+                        <i class="bi bi-person-fill text-teal" style="font-size: 1.35rem;"></i>
+                        <div class="fw-bold text-teal d-none d-xl-block mt-1" style="font-size: 0.80rem;">Account</div>
+                    </a>
+                    <a href="Cart.html" class="text-center cursor-pointer position-relative nav-icon text-decoration-none">
+                        <div class="position-relative d-inline-block">
+                            <i class="bi bi-cart3 text-dark" style="font-size: 1.35rem;"></i>
+                            <span id="cartCountBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-accent-gold" style="font-size: 0.5rem; margin-top: 6px; margin-left: 2px;">0</span>
+                        </div>
+                        <div class="fw-bold text-dark d-none d-xl-block mt-1" style="font-size: 0.80rem;">Cart</div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="row mt-1 mb-1 d-flex d-lg-none position-relative">
+                <div class="col-12">
+                    <div class="input-group border rounded-pill overflow-hidden bg-light shadow-sm">
+                        <span class="input-group-text bg-transparent border-0 px-3"><i class="bi bi-search text-muted" style="font-size: 0.9rem;"></i></span>
+                        <input type="text" id="profileSearchMobile" class="form-control border-0 bg-transparent shadow-none profile-search-input py-1" style="font-size: 0.9rem;" placeholder="Search orders, dashboard...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid px-3 px-md-4 px-xl-5 pt-2 pt-lg-4 pb-5">
+        <div class="row g-3 g-lg-4">
+            
+            <div class="col-lg-3">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden sticky-lg-top profile-sticky-card" style="z-index: 10;">
+                    <div class="bg-teal text-white p-3 p-lg-4 text-center position-relative">
+                        <div class="avatar-wrapper mx-auto mb-2 mb-lg-3">
+                            <img src="https://ui-avatars.com/api/?name=Vraj+Patel&background=e0e0e0&color=1a3c40&size=150" alt="Vraj Patel" class="rounded-circle img-fluid border border-3 border-white shadow-sm profile-avatar" style="object-fit: cover;">
+                        </div>
+                        <h5 class="fw-bold mb-1">Vraj Patel</h5>
+                        <p class="small mb-2 mb-lg-3 opacity-75">vrajpatel@gmail.com</p>
+                        <span class="badge bg-accent-gold text-white rounded-pill px-3 py-1 fw-medium shadow-sm">Premium Member</span>
+                    </div>
+
+                    <div class="p-3 profile-sidebar-menu d-none d-lg-block">
+                        <a href="#" class="menu-link active" data-target="welcomeBanner"><i class="bi bi-grid-1x2"></i> My Dashboard</a>
+                        
+                        <div class="menu-title mt-3">ORDER</div>
+                        <a href="#" class="menu-link" data-target="recentOrdersSection"><i class="bi bi-box-seam"></i> My Orders</a>
+                        <a href="#" class="menu-link"><i class="bi bi-truck"></i> Order Tracking</a>
+                        <a href="#" class="menu-link"><i class="bi bi-clock-history"></i> Order History</a>
+                        <a href="#" class="menu-link"><i class="bi bi-arrow-return-left"></i> Returns & Refunds</a>
+                        <a href="#" class="menu-link"><i class="bi bi-x-circle"></i> Cancelled Orders</a>
+                        <a href="#" class="menu-link"><i class="bi bi-file-earmark-arrow-down"></i> Download Invoices</a>
+
+                        <div class="menu-title mt-3">ACCOUNT</div>
+                        <a href="#" class="menu-link"><i class="bi bi-person"></i> Profile Information</a>
+                        <a href="#" class="menu-link" data-target="savedAddressesSection"><i class="bi bi-pin-map"></i> Saved Addresses</a>
+                        <a href="#" class="menu-link" data-target="paymentMethodsSection"><i class="bi bi-credit-card"></i> Payment Methods</a>
+                        <a href="#" class="menu-link" data-target="walletTransactionsSection"><i class="bi bi-wallet2"></i> Wallet & Transactions</a>
+
+                        <div class="menu-title mt-3">SHOPPING</div>
+                        <a href="#" class="menu-link"><i class="bi bi-ticket-perforated"></i> Coupons & Offers</a>
+                        <a href="#" class="menu-link"><i class="bi bi-star"></i> My Reviews & Ratings</a>
+
+                        <div class="menu-title mt-3">SETTINGS & SUPPORT</div>
+                        <a href="#" class="menu-link"><i class="bi bi-gear"></i> Account Settings</a>
+                        <a href="#" class="menu-link"><i class="bi bi-bell"></i> Notification Settings</a>
+                        <a href="#" class="menu-link"><i class="bi bi-shield-lock"></i> Privacy Settings</a>
+                        <a href="#" class="menu-link"><i class="bi bi-question-circle"></i> Help & Support</a>
+                        <a href="#" class="menu-link"><i class="bi bi-gift"></i> Refer & Earn</a>
+
+                        <hr class="text-muted opacity-25 my-3">
+                        <button class="btn btn-logout w-100 fw-bold d-flex align-items-center justify-content-center gap-2" id="logoutBtn">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-9" id="dashboardContentArea">
+                
+                <div class="card border-0 shadow-sm rounded-4 mb-3 mb-md-4 p-3 p-md-4 p-xl-5 welcome-banner search-filterable-section d-none d-md-block" id="welcomeBanner" data-keywords="welcome dashboard profile information account vraj patel name email settings">
+                    <div class="d-flex flex-row justify-content-between align-items-center gap-2 gap-md-3">
+                        <div>
+                            <h4 class="fw-bold text-dark mb-1 mb-md-2">Welcome back, Vraj! 👋</h4>
+                            <p class="text-muted mb-0 small text-truncate" style="max-width: 400px;">Manage your account details, orders and preferences securely.</p>
+                        </div>
+                        <button class="btn btn-outline-dark fw-medium rounded-pill px-3 py-2 px-md-4 text-nowrap transition-all" id="editProfileBtn">
+                            <i class="bi bi-pencil me-1"></i> Edit Profile
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3 d-md-none px-1">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-1 mobile-profile-title">Profile Information</h5>
+                        <p class="text-muted small mb-0 mobile-profile-desc">Manage your personal details</p>
+                    </div>
+                    <button class="btn btn-outline-dark fw-medium rounded-pill text-nowrap mobile-edit-btn"><i class="bi bi-pencil me-1"></i> Edit</button>
+                </div>
+
+                <div class="row g-2 mb-3 d-flex d-md-none">
+                    <div class="col-6">
+                        <div class="mobile-stat-card">
+                            <div class="mobile-stat-icon bg-light-teal text-teal"><i class="bi bi-box-seam"></i></div>
+                            <div class="text-muted fw-medium mb-1" style="font-size: 0.70rem; line-height: 1;">Total Orders</div>
+                            <div class="fw-bold text-dark" style="font-size: 1.1rem;">24</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mobile-stat-card">
+                            <div class="mobile-stat-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-heart"></i></div>
+                            <div class="text-muted fw-medium mb-1" style="font-size: 0.70rem; line-height: 1;">Wishlist Items</div>
+                            <div class="fw-bold text-dark" style="font-size: 1.1rem;">1</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mobile-stat-card">
+                            <div class="mobile-stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-wallet2"></i></div>
+                            <div class="text-muted fw-medium mb-1" style="font-size: 0.70rem; line-height: 1;">Wallet Balance</div>
+                            <div class="fw-bold text-dark" style="font-size: 1.1rem;">$0.00</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="mobile-stat-card">
+                            <div class="mobile-stat-icon bg-accent-gold bg-opacity-10 text-warning"><i class="bi bi-ticket-perforated"></i></div>
+                            <div class="text-muted fw-medium mb-1" style="font-size: 0.70rem; line-height: 1;">Coupons</div>
+                            <div class="fw-bold text-dark" style="font-size: 1.1rem;">5</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4 d-none d-md-flex">
+                    <div class="col-6 col-xl-3">
+                        <div class="card border-0 shadow-sm rounded-4 p-3 h-100 stat-card" onclick="document.getElementById('recentOrdersSection').scrollIntoView({behavior: 'smooth'});">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div class="text-muted small fw-medium">Total Orders</div>
+                                <div class="stat-icon bg-light-teal text-teal"><i class="bi bi-box-seam"></i></div>
+                            </div>
+                            <h3 class="fw-bold text-dark mb-2">24</h3>
+                            <span class="text-teal small fw-medium view-link cursor-pointer">View all orders →</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="card border-0 shadow-sm rounded-4 p-3 h-100 stat-card" onclick="document.getElementById('wishlistSection').scrollIntoView({behavior: 'smooth'});">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div class="text-muted small fw-medium">Wishlist Items</div>
+                                <div class="stat-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-heart"></i></div>
+                            </div>
+                            <h3 class="fw-bold text-dark mb-2" id="mainWishlistCount">1</h3>
+                            <span class="text-teal small fw-medium view-link cursor-pointer">View wishlist →</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="card border-0 shadow-sm rounded-4 p-3 h-100 stat-card" onclick="document.getElementById('walletTransactionsSection').scrollIntoView({behavior: 'smooth'});">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div class="text-muted small fw-medium">Wallet Balance</div>
+                                <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-wallet2"></i></div>
+                            </div>
+                            <h3 class="fw-bold text-dark mb-2">$0.00</h3>
+                            <span class="text-teal small fw-medium view-link cursor-pointer">View wallet →</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="card border-0 shadow-sm rounded-4 p-3 h-100 stat-card">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div class="text-muted small fw-medium">Coupons</div>
+                                <div class="stat-icon bg-accent-gold bg-opacity-10 text-warning"><i class="bi bi-ticket-perforated"></i></div>
+                            </div>
+                            <h3 class="fw-bold text-dark mb-2">5</h3>
+                            <span class="text-teal small fw-medium view-link">View coupons →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-block d-md-none mb-4">
+                    <div class="bg-white rounded-4 shadow-sm overflow-hidden mb-4 border">
+                        <a href="#" class="d-flex align-items-center p-3 border-bottom text-decoration-none text-dark mobile-list-item">
+                            <div class="bg-light-teal text-teal mobile-list-icon me-3"><i class="bi bi-clipboard-check"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small mb-0">My Orders</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">View and track your orders</div>
+                            </div>
+                            <i class="bi bi-chevron-right text-muted small"></i>
+                        </a>
+                        <a href="WatchList.html" class="d-flex align-items-center p-3 border-bottom text-decoration-none text-dark mobile-list-item">
+                            <div class="bg-danger bg-opacity-10 text-danger mobile-list-icon me-3"><i class="bi bi-heart"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small mb-0">Wishlist</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">View your saved items</div>
+                            </div>
+                            <span class="badge bg-danger rounded-pill me-2">1</span>
+                            <i class="bi bi-chevron-right text-muted small"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center p-3 border-bottom text-decoration-none text-dark mobile-list-item">
+                            <div class="bg-success bg-opacity-10 text-success mobile-list-icon me-3"><i class="bi bi-geo-alt"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small mb-0">Saved Addresses</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Manage your addresses</div>
+                            </div>
+                            <i class="bi bi-chevron-right text-muted small"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center p-3 border-bottom text-decoration-none text-dark mobile-list-item">
+                            <div class="bg-secondary bg-opacity-10 text-secondary mobile-list-icon me-3"><i class="bi bi-credit-card"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small mb-0">Payment Methods</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Manage your payment options</div>
+                            </div>
+                            <i class="bi bi-chevron-right text-muted small"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center p-3 text-decoration-none text-dark mobile-list-item">
+                            <div class="bg-primary bg-opacity-10 text-primary mobile-list-icon me-3"><i class="bi bi-eye"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small mb-0">Recently Viewed</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Items you recently viewed</div>
+                            </div>
+                            <i class="bi bi-chevron-right text-muted small"></i>
+                        </a>
+                    </div>
+
+                    <h6 class="fw-bold text-dark mb-3 px-2">Settings & Security</h6>
+                    <div class="bg-white rounded-4 shadow-sm overflow-hidden border mb-4">
+                        <a href="#" class="d-flex align-items-center p-3 border-bottom text-decoration-none text-dark mobile-list-item">
+                            <div class="bg-light text-dark mobile-list-icon me-3"><i class="bi bi-gear"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small mb-0">Account Settings</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Manage your account preferences</div>
+                            </div>
+                            <i class="bi bi-chevron-right text-muted small"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center p-3 border-bottom text-decoration-none text-dark mobile-list-item">
+                            <div class="bg-light text-dark mobile-list-icon me-3"><i class="bi bi-shield-lock"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small mb-0">Security</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Password, 2FA & login settings</div>
+                            </div>
+                            <i class="bi bi-chevron-right text-muted small"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center p-3 border-bottom text-decoration-none text-dark mobile-list-item">
+                            <div class="bg-light text-dark mobile-list-icon me-3"><i class="bi bi-bell"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small mb-0">Notification Settings</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Manage your notifications</div>
+                            </div>
+                            <i class="bi bi-chevron-right text-muted small"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center p-3 text-decoration-none text-dark mobile-list-item">
+                            <div class="bg-light text-dark mobile-list-icon me-3"><i class="bi bi-question-circle"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small mb-0">Help & Support</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Get help and contact support</div>
+                            </div>
+                            <i class="bi bi-chevron-right text-muted small"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4 d-none d-md-flex">
+                    <div class="col-xl-6 search-filterable-section" id="recentOrdersSection">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 dashboard-content-card">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h6 class="fw-bold text-dark mb-0"><i class="bi bi-box-seam text-teal me-2"></i>Recent Orders</h6>
+                                <a href="#" class="text-teal text-decoration-none small fw-medium view-link">View All Orders →</a>
+                            </div>
+                            
+                            <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
+                                <img src="../IMG/Ceramic-Serving-Bowl.jpg" class="rounded-3 object-fit-cover border" style="width: 60px; height: 60px;" alt="Bowl">
+                                <div class="flex-grow-1">
+                                    <h6 class="fw-bold text-dark mb-1 small">Order #HC12578</h6>
+                                    <p class="text-muted mb-0" style="font-size: 0.75rem;">May 20, 2026</p>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold text-dark mb-1 small">$55.50</div>
+                                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.65rem;">Delivered</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
+                                <img src="../IMG/Bamboo-Cutting-Board.jpg" class="rounded-3 object-fit-cover border" style="width: 60px; height: 60px;" alt="Board">
+                                <div class="flex-grow-1">
+                                    <h6 class="fw-bold text-dark mb-1 small">Order #HC12577</h6>
+                                    <p class="text-muted mb-0" style="font-size: 0.75rem;">May 18, 2026</p>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold text-dark mb-1 small">$24.00</div>
+                                    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill" style="font-size: 0.65rem;">Shipped</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="../IMG/Stainless-Steel-Chef's-Knife.jfif" class="rounded-3 object-fit-cover border" style="width: 60px; height: 60px;" alt="Knife">
+                                <div class="flex-grow-1">
+                                    <h6 class="fw-bold text-dark mb-1 small">Order #HC12576</h6>
+                                    <p class="text-muted mb-0" style="font-size: 0.75rem;">May 16, 2026</p>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold text-dark mb-1 small">$49.98</div>
+                                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.65rem;">Delivered</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6 search-filterable-section" id="savedAddressesSection">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 dashboard-content-card">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h6 class="fw-bold text-dark mb-0"><i class="bi bi-pin-map text-teal me-2"></i>Saved Addresses</h6>
+                                <a href="#" class="text-teal text-decoration-none small fw-medium view-link">Manage Addresses →</a>
+                            </div>
+
+                            <div class="position-relative mb-4">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <i class="bi bi-house-door-fill text-dark"></i>
+                                    <h6 class="fw-bold text-dark mb-0 small">Home</h6>
+                                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill ms-2" style="font-size: 0.6rem;">Default</span>
+                                </div>
+                                <div class="text-dark small lh-lg">
+                                    Vraj Patel<br>
+                                    123, Sarthi Street, Nana Varachha,<br>
+                                    Surat, Gujarat - 395006<br>
+                                    +91 98765 43210
+                                </div>
+                                <i class="bi bi-three-dots-vertical text-muted cursor-pointer position-absolute top-50 end-0 translate-middle-y"></i>
+                            </div>
+
+                            <div class="position-relative mb-4 border-top pt-4">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <i class="bi bi-building text-dark"></i>
+                                    <h6 class="fw-bold text-dark mb-0 small">Office</h6>
+                                </div>
+                                <div class="text-dark small lh-lg">
+                                    Vraj Patel<br>
+                                    456, Business Park, Vesu,<br>
+                                    Surat, Gujarat - 395007<br>
+                                    +91 98765 43210
+                                </div>
+                                <i class="bi bi-three-dots-vertical text-muted cursor-pointer position-absolute top-50 end-0 translate-middle-y"></i>
+                            </div>
+
+                            <button class="btn btn-link text-teal text-decoration-none fw-medium p-0 small mt-auto text-start transition-all"><i class="bi bi-plus text-teal"></i> Add New Address</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4 d-none d-md-flex">
+                    <div class="col-xl-6 search-filterable-section" id="wishlistSection">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 dashboard-content-card">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h6 class="fw-bold text-dark mb-0"><i class="bi bi-heart text-teal me-2"></i>Wishlist Showcase</h6>
+                                <a href="WatchList.html" class="text-teal text-decoration-none small fw-medium view-link">View Wishlist →</a>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <div class="position-relative">
+                                    <img src="../IMG/Ceramic-Serving-Bowl.jpg" class="rounded-3 object-fit-cover border" style="width: 100px; height: 100px;" alt="Bowl">
+                                    <div class="position-absolute top-0 start-0 m-1 bg-white rounded-circle shadow-sm d-flex align-items-center justify-content-center" style="width: 24px; height: 24px;">
+                                        <i class="bi bi-heart-fill text-danger" style="font-size: 0.7rem;"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column justify-content-center">
+                                    <h6 class="fw-bold text-dark mb-1 small">Ceramic Serving Bowl</h6>
+                                    <div class="fw-bold text-dark-teal mb-1">$18.50</div>
+                                    <div class="text-warning mb-2" style="font-size: 0.7rem;">
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                                    </div>
+                                    <button class="btn btn-outline-dark btn-sm fw-medium rounded-pill transition-all" style="font-size: 0.75rem;"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6 search-filterable-section" id="recentlyViewedSection">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 dashboard-content-card">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h6 class="fw-bold text-dark mb-0"><i class="bi bi-clock-history text-teal me-2"></i>Recently Viewed</h6>
+                                <a href="#" class="text-teal text-decoration-none small fw-medium view-link">View All →</a>
+                            </div>
+                            <div class="d-flex gap-2 justify-content-between h-100 align-items-center">
+                                <img src="../IMG/Stainless-Steel-Chef's-Knife.jfif" class="rounded-3 border object-fit-cover rv-img" alt="Item">
+                                <img src="../IMG/Ceramic-Serving-Bowl.jpg" class="rounded-3 border object-fit-cover rv-img" alt="Item">
+                                <img src="../IMG/Copper-Bottom-Pan.jfif" class="rounded-3 border object-fit-cover rv-img" alt="Item">
+                                <img src="../IMG/Bamboo-Cutting-Board.jpg" class="rounded-3 border object-fit-cover rv-img" alt="Item">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 d-none d-md-flex">
+                    <div class="col-xl-6 search-filterable-section" id="paymentMethodsSection">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 dashboard-content-card">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h6 class="fw-bold text-dark mb-0"><i class="bi bi-credit-card text-teal me-2"></i>Payment Methods</h6>
+                                <a href="#" class="text-teal text-decoration-none small fw-medium view-link">Manage Payments →</a>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-3 p-3 border rounded-3 bg-light">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="bg-white border rounded px-2 py-1 fw-bold text-primary" style="font-size: 0.8rem; font-style: italic;">VISA</div>
+                                    <div>
+                                        <div class="fw-bold text-dark small mb-0">**** **** **** 4242</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="text-muted" style="font-size: 0.7rem;">Expires 12/27</span>
+                                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.6rem;">Default</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4 p-3 border rounded-3 bg-white">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="text-success fw-bold" style="font-size: 1.2rem; font-style: italic;">UPI <i class="bi bi-lightning-charge-fill text-warning"></i></div>
+                                    <div>
+                                        <div class="fw-medium text-dark small mb-0">vrajpatel@upi</div>
+                                    </div>
+                                </div>
+                                <i class="bi bi-three-dots-vertical text-muted cursor-pointer"></i>
+                            </div>
+
+                            <button class="btn btn-link text-teal text-decoration-none fw-medium p-0 small mt-auto text-start transition-all"><i class="bi bi-plus text-teal"></i> Add New Payment Method</button>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6 search-filterable-section" id="walletTransactionsSection">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 dashboard-content-card">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h6 class="fw-bold text-dark mb-0"><i class="bi bi-wallet2 text-teal me-2"></i>Wallet & Transactions</h6>
+                                <a href="#" class="text-teal text-decoration-none small fw-medium view-link">View All →</a>
+                            </div>
+                            
+                            <div class="bg-light rounded-3 p-3 mb-4 d-flex justify-content-between align-items-center border">
+                                <div>
+                                    <div class="text-muted small mb-1">Wallet Balance</div>
+                                    <h4 class="fw-bold text-dark mb-0">$0.00</h4>
+                                </div>
+                                <i class="bi bi-wallet2 fs-3 text-primary opacity-75"></i>
+                            </div>
+
+                            <h6 class="fw-bold text-dark small mb-3">Recent Transactions</h6>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="small fw-medium text-dark">Order #HC12578</div>
+                                <div class="small text-success fw-medium">+ $10.00 Cashback</div>
+                                <div class="small text-muted" style="font-size: 0.7rem;">May 20, 2026</div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="small fw-medium text-dark">Order #HC12577</div>
+                                <div class="small text-success fw-medium">+ $5.00 Cashback</div>
+                                <div class="small text-muted" style="font-size: 0.7rem;">May 18, 2026</div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="small fw-medium text-dark">Order #HC12576</div>
+                                <div class="small text-success fw-medium">+ $8.00 Cashback</div>
+                                <div class="small text-muted" style="font-size: 0.7rem;">May 16, 2026</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top py-5 mt-5">
+        <div class="container-fluid px-3 px-md-4 px-xl-5">
+            <div class="row gy-4 mb-4 border-bottom pb-4">
+                <div class="col-lg-4 col-md-12 pe-lg-5">
+                    <img src="../IMG/HC-Text-Logo.png" alt="Hiva Logo" class="mb-3 brand-logo">
+                    <p class="text-muted small lh-lg mb-4">Hiva Creation is your trusted partner for premium home and kitchen essentials. We provide top-quality B2B wholesale products with secure checkout and fast delivery.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted fs-5 hover-teal"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-muted fs-5 hover-teal"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-muted fs-5 hover-teal"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-muted fs-5 hover-teal"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="fw-bold mb-3 text-dark">Shop</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Kitchen Tools</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Cookware</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Home Decor</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="fw-bold mb-3 text-dark">Support</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Track Order</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Shipping Policy</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Returns & Refunds</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <h6 class="fw-bold mb-3 text-dark">Contact Us</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-3 text-muted">
+                        <li class="d-flex gap-2"><i class="bi bi-geo-alt-fill text-teal mt-1"></i> 123, Business Hub, Ring Road, Surat, Gujarat - 395002</li>
+                        <li class="d-flex gap-2"><i class="bi bi-telephone-fill text-teal"></i> +91 98765 43210</li>
+                        <li class="d-flex gap-2"><i class="bi bi-envelope-fill text-teal"></i> support@hivacreation.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center">
+                <p class="text-muted small mb-0">© 2026 Hiva Creation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="offcanvas offcanvas-start shadow" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel" style="width: 290px;">
+        <div class="offcanvas-header bg-teal text-white border-bottom border-light">
+            <h5 class="offcanvas-title fw-bold" id="sidebarOffcanvasLabel">
+                <i class="bi bi-person-circle me-2"></i>My Account
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-0 custom-offcanvas-menu">
+            <a href="#" class="menu-link active mt-2"><i class="bi bi-grid-1x2"></i> My Dashboard</a>
+            
+            <div class="menu-title mt-3">ORDER</div>
+            <a href="#" class="menu-link"><i class="bi bi-box-seam"></i> My Orders</a>
+            <a href="#" class="menu-link"><i class="bi bi-truck"></i> Order Tracking</a>
+            <a href="#" class="menu-link"><i class="bi bi-clock-history"></i> Order History</a>
+            <a href="#" class="menu-link"><i class="bi bi-arrow-return-left"></i> Returns & Refunds</a>
+            <a href="#" class="menu-link"><i class="bi bi-x-circle"></i> Cancelled Orders</a>
+            <a href="#" class="menu-link"><i class="bi bi-file-earmark-arrow-down"></i> Download Invoices</a>
+
+            <div class="menu-title mt-3">ACCOUNT</div>
+            <a href="#" class="menu-link"><i class="bi bi-person"></i> Profile Information</a>
+            <a href="#" class="menu-link"><i class="bi bi-pin-map"></i> Saved Addresses</a>
+            <a href="#" class="menu-link"><i class="bi bi-credit-card"></i> Payment Methods</a>
+            <a href="#" class="menu-link"><i class="bi bi-wallet2"></i> Wallet & Transactions</a>
+
+            <div class="menu-title mt-3">SHOPPING</div>
+            <a href="#" class="menu-link"><i class="bi bi-ticket-perforated"></i> Coupons & Offers</a>
+            <a href="#" class="menu-link"><i class="bi bi-star"></i> My Reviews & Ratings</a>
+
+            <div class="menu-title mt-3">SETTINGS & SUPPORT</div>
+            <a href="#" class="menu-link"><i class="bi bi-gear"></i> Account Settings</a>
+            <a href="#" class="menu-link"><i class="bi bi-bell"></i> Notification Settings</a>
+            <a href="#" class="menu-link"><i class="bi bi-shield-lock"></i> Privacy Settings</a>
+            <a href="#" class="menu-link"><i class="bi bi-question-circle"></i> Help & Support</a>
+            <a href="#" class="menu-link"><i class="bi bi-gift"></i> Refer & Earn</a>
+
+            <hr class="text-muted opacity-25 my-3 mx-3">
+            <div class="px-3 pb-4">
+                <button class="btn btn-logout w-100 fw-bold d-flex align-items-center justify-content-center gap-2" id="logoutBtnMobile">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../JS/UserProfile.js"></script>
+</body>
+</html>

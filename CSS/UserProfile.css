@@ -1,0 +1,213 @@
+/* ================= CSS VARIABLES (Branding Matches) ================= */
+:root {
+    --primary-teal: #1a3c40;
+    --primary-teal-hover: #122b2e;
+    --accent-gold: #dda842;
+    --bg-light-apple: #f5f5f7;
+    --text-dark: #1d1d1f;
+}
+
+body.bg-light-premium {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light-apple);
+    color: var(--text-dark);
+}
+
+/* Utilities */
+.text-teal { color: var(--primary-teal) !important; }
+.text-dark-teal { color: #1a3c40; }
+.bg-teal { background-color: var(--primary-teal) !important; color: white; }
+.bg-light-teal { background-color: rgba(26, 60, 64, 0.05) !important; }
+.bg-accent-gold { background-color: var(--accent-gold) !important; color: white !important; }
+
+.cursor-pointer { cursor: pointer; }
+.transition-all { transition: all 0.3s ease; }
+.view-link { transition: color 0.2s ease; }
+.view-link:hover { color: var(--primary-teal-hover) !important; text-decoration: underline !important; }
+
+/* Responsive Logo Sizes */
+.brand-logo { height: 32px; width: auto; object-fit: contain; } /* Mobile */
+@media (min-width: 768px) { .brand-logo { height: 40px; } } /* Tablet */
+@media (min-width: 992px) { .brand-logo { height: 50px; } } /* Desktop */
+
+/* SEARCH BUTTON PRIMARY BACKGROUND */
+.search-btn-custom {
+    background-color: var(--primary-teal) !important;
+    color: #ffffff !important;
+    border-radius: 50px !important;
+    margin: 4px !important;
+    padding: 0.4rem 1.75rem !important;
+    border: none !important;
+    transition: background-color 0.2s ease-in-out, transform 0.2s;
+}
+.search-btn-custom:hover {
+    background-color: var(--primary-teal-hover) !important;
+    color: #ffffff !important;
+}
+
+.search-bar-wrapper:focus-within {
+    border-color: var(--primary-teal) !important;
+}
+
+.nav-icon { display: flex; flex-direction: column; align-items: center; transition: transform 0.2s, color 0.2s; }
+.nav-icon:hover { transform: translateY(-2px); }
+.nav-icon:hover i, .nav-icon:hover .fw-medium { color: var(--primary-teal) !important; }
+
+/* Custom Search Panel Box Overlay Styling */
+.search-suggestions-box {
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+    width: 100%;
+}
+.suggestion-item {
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+}
+.suggestion-item:hover {
+    background-color: rgba(26, 60, 64, 0.05);
+    color: var(--primary-teal);
+}
+
+/* Real-Time Highlight Ring Pulse Effect */
+.search-highlight {
+    animation: pulseHighlight 2s ease-in-out 2;
+    border: 2px solid var(--accent-gold) !important;
+}
+@keyframes pulseHighlight {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(221, 168, 66, 0.5); }
+    50% { box-shadow: 0 0 20px 10px rgba(221, 168, 66, 0); }
+}
+
+/* Sidebar Menu Design Setup */
+.avatar-wrapper { position: relative; display: inline-block; }
+.profile-avatar { width: 75px; height: 75px; } /* Mobile optimization */
+@media (min-width: 992px) { .profile-avatar { width: 90px; height: 90px; } }
+
+.menu-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #6c757d;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    padding-left: 1rem;
+}
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    color: #495057;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    margin-bottom: 2px;
+}
+.menu-link:hover {
+    background-color: rgba(26, 60, 64, 0.05);
+    color: var(--primary-teal);
+    transform: translateX(3px);
+}
+.menu-link.active {
+    background-color: rgba(26, 60, 64, 0.08);
+    color: var(--primary-teal);
+    border-left: 4px solid var(--primary-teal);
+    border-radius: 4px 8px 8px 4px;
+}
+
+/* Logout Button Action elements */
+.btn-logout {
+    color: #dc3545;
+    background-color: transparent;
+    border: 1px solid #dc3545;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+.btn-logout:hover {
+    background-color: #dc3545;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.2);
+}
+
+/* Dashboard Cards Structure elements */
+.welcome-banner { background-color: #ffffff; border: 1px solid rgba(0,0,0,0.02); }
+.stat-card { transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid rgba(0,0,0,0.03) !important; }
+.stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important; }
+.stat-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+.dashboard-content-card { border: 1px solid rgba(0,0,0,0.01); }
+.rv-img { width: 22%; aspect-ratio: 1 / 1; transition: transform 0.3s ease; cursor: pointer; }
+.rv-img:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.premium-input { border: 1px solid #d2d2d7; border-radius: 10px; padding: 0.75rem 1rem; box-shadow: none !important; }
+.premium-input:focus { border-color: var(--primary-teal); }
+
+/* FOOTER LINK SYSTEMS HOVERS */
+.hover-teal:hover { color: var(--primary-teal) !important; }
+.footer-link { transition: color 0.2s; color: #6c757d; }
+.footer-link:hover { color: var(--primary-teal) !important; text-decoration: underline !important; }
+
+/* ================= RESPONSIVE ADDITIONS FOR MOBILE/TABLET ================= */
+
+/* Offcanvas Custom Menu Styling (For Hamburger click) */
+.custom-offcanvas-menu .menu-title {
+    font-size: 0.75rem; font-weight: 700; color: #6c757d;
+    margin-top: 1.5rem; margin-bottom: 0.5rem; padding-left: 1.5rem;
+}
+.custom-offcanvas-menu .menu-link {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.7rem 1.5rem; color: #495057; text-decoration: none;
+    font-weight: 500; font-size: 0.95rem; border-left: 4px solid transparent; border-radius: 0; margin-bottom: 0;
+}
+.custom-offcanvas-menu .menu-link:hover, .custom-offcanvas-menu .menu-link.active {
+    background-color: rgba(26, 60, 64, 0.05);
+    color: var(--primary-teal);
+    border-left-color: var(--primary-teal);
+    transform: none; /* remove hover move effect in offcanvas */
+}
+
+/* Mobile Only Small Stat Cards */
+.mobile-stat-card {
+    background-color: #ffffff; border: 1px solid rgba(0,0,0,0.03); border-radius: 12px;
+    padding: 1rem 0.5rem; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.02); height: 100%;
+}
+.mobile-stat-icon {
+    width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 0.5rem auto; font-size: 1.1rem;
+}
+
+/* Mobile Vertical List Styling */
+.mobile-list-item { transition: background-color 0.2s; }
+.mobile-list-item:hover { background-color: rgba(26, 60, 64, 0.03); }
+.mobile-list-icon { 
+    width: 42px; height: 42px; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+
+/* ================= BUG FIXES & MOBILE OPTIMIZATIONS ================= */
+
+/* Applies the 100px sticky offset ONLY on desktop to prevent mobile gaps */
+@media (min-width: 992px) {
+    .profile-sticky-card {
+        top: 100px;
+    }
+}
+
+/* Mobile Profile Header Typography & Button Optimization */
+@media (max-width: 767.98px) {
+    .mobile-profile-title {
+        font-size: 1.05rem !important;
+    }
+    .mobile-profile-desc {
+        font-size: 0.75rem !important;
+    }
+    .mobile-edit-btn {
+        padding: 0.25rem 0.8rem !important;
+        font-size: 0.8rem !important;
+    }
+}

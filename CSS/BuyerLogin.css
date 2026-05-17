@@ -1,0 +1,82 @@
+:root {
+    --primary-forest: #1A4331; /* Dark Forest Green Accent */
+    --primary-forest-hover: #123223;
+    --input-focus-border: #2b6b4e;
+    --bg-light: #F8F9FA;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-light);
+}
+
+.login-card {
+    border-radius: 1rem;
+}
+
+/* Circular Logo Adjustments */
+.logo-container {
+    width: 90px;
+    height: 90px;
+}
+
+.logo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Custom Input Styling */
+.form-control:focus, .btn:focus {
+    box-shadow: 0 0 0 0.25rem rgba(26, 67, 49, 0.15);
+    border-color: var(--input-focus-border);
+}
+
+.country-code-btn {
+    background-color: #fff;
+    border-color: #dee2e6;
+    color: #495057;
+}
+
+.country-code-btn:hover, .country-code-btn:focus {
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+    color: #212529;
+}
+
+/* OTP Circular Inputs */
+.otp-input {
+    width: 45px;
+    height: 45px;
+    border-radius: 50% !important; /* Forces circular shape */
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 0;
+}
+
+/* Hide up/down arrows in numeric inputs for clean look */
+.otp-input::-webkit-outer-spin-button,
+.otp-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Custom Primary Button */
+.btn-primary-custom {
+    background-color: var(--primary-forest);
+    border-color: var(--primary-forest);
+    color: #ffffff;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--primary-forest-hover);
+    border-color: var(--primary-forest-hover);
+    color: #ffffff;
+    transform: translateY(-1px); /* Slight lift effect */
+    box-shadow: 0 4px 10px rgba(26, 67, 49, 0.2);
+}
+
+.transition-all {
+    transition: all 0.3s ease;
+}

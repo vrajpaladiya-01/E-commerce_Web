@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiva Creation | Your Shopping Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/Cart.css">
+</head>
+<body class="bg-light-apple">
+
+    <header class="main-header py-3 bg-white sticky-top shadow-sm" style="z-index: 1020;">
+        <div class="container-fluid px-3 px-md-4 px-xl-5">
+            <div class="row align-items-center justify-content-between">
+
+                <div class="col-auto">
+                    <a href="Home.html" class="text-decoration-none d-flex align-items-center">
+                        <img src="../IMG/HC-Text-Logo.png" alt="Hiva Creation Logo" class="brand-logo">
+                    </a>
+                </div>
+
+                <div class="col-auto d-flex justify-content-end align-items-center gap-3 gap-md-4">
+                    <a href="WatchList.html" class="text-center nav-icon text-decoration-none">
+                        <div class="position-relative d-inline-block">
+                            <i class="bi bi-heart text-dark" style="font-size: 1.35rem;"></i>
+                            <span id="wishlistCountBadge"
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none"
+                                style="font-size: 0.55rem; margin-top: 6px; margin-left: 2px;">0</span>
+                        </div>
+                        <div class="fw-bold text-dark d-none d-xl-block mt-1" style="font-size: 0.80rem;">Watchlist</div>
+                    </a>
+
+                    <a href="#" class="text-center nav-icon text-decoration-none" id="profileIconBtn">
+                        <i class="bi bi-person text-dark" style="font-size: 1.35rem;"></i>
+                        <div class="fw-bold text-dark d-none d-xl-block mt-1" style="font-size: 0.80rem;">Account</div>
+                    </a>
+
+                    <a href="Cart.html" class="text-center nav-icon text-decoration-none active">
+                        <div class="position-relative d-inline-block">
+                            <i class="bi bi-cart3 text-teal" style="font-size: 1.35rem;"></i>
+                            <span id="cartCountBadge"
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-accent-gold d-none"
+                                style="font-size: 0.55rem; margin-top: 5px; margin-left: 2px;">0</span>
+                        </div>
+                        <div class="fw-bold text-teal d-none d-xl-block mt-1" style="font-size: 0.80rem;">Cart</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid px-0 px-md-4 px-xl-5 py-0 py-md-5" style="min-height: 60vh;">
+        <form id="checkoutForm" class="needs-validation" novalidate>
+            <div class="row g-4 g-xl-5 m-0 m-md-auto">
+                
+                <div class="col-lg-8 px-0 px-md-3 mt-0 mt-md-4">
+                    
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-0 mb-md-4 bg-white p-3 p-md-0 border-bottom gap-3">
+                        <div>
+                            <h2 class="fw-bold mb-1 text-dark d-flex align-items-center gap-2 fs-4 fs-md-2">
+                                <i class="bi bi-cart3 text-teal"></i> Your Shopping Cart
+                            </h2>
+                            <p class="text-muted mb-0 fs-6">Review your selected items before checkout.</p>
+                        </div>
+                        <span class="fw-bold text-teal bg-light px-4 py-2 rounded-pill border shadow-sm d-inline-flex align-items-center gap-2">
+                            <span id="cartItemCount" class="badge bg-teal rounded-pill fs-6">0</span> Items
+                        </span>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-4 shadow-sm mb-3 border-0 d-none align-items-center select-all-wrapper" id="selectAllContainer">
+                        <div class="form-check d-flex align-items-center mb-0">
+                            <input class="form-check-input custom-checkbox me-3 mt-0" type="checkbox" id="selectAllItems" checked>
+                            <label class="form-check-label fw-bold text-dark cursor-pointer" for="selectAllItems">
+                                Select All Products
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="cartItemsContainer"></div>
+
+                    <div id="paymentSection" class="card border-0 shadow-sm rounded-4 p-4 bg-white mt-4 mx-3 mx-md-0 mb-4 mb-md-0">
+                        <h5 class="fw-bold mb-4 border-bottom pb-3 text-dark"><i class="bi bi-truck text-teal me-2"></i> Shipping Details</h5>
+                        <div class="row g-3">
+                            <div class="col-12"><input type="text" class="form-control premium-input" placeholder="Full Name" required></div>
+                            <div class="col-md-6"><input type="email" class="form-control premium-input" placeholder="Email Address" required></div>
+                            <div class="col-md-6"><input type="tel" class="form-control premium-input" placeholder="Mobile Number" required></div>
+                            <div class="col-12"><input type="text" class="form-control premium-input" placeholder="Street Address / House No." required></div>
+                            <div class="col-md-5"><input type="text" class="form-control premium-input" placeholder="City" required></div>
+                            <div class="col-md-4">
+                                <select class="form-select premium-input" required>
+                                    <option value="" disabled selected>Select State</option>
+                                    <option>Gujarat</option>
+                                    <option>Maharashtra</option>
+                                    <option>Rajasthan</option>
+                                    <option>Delhi</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3"><input type="text" class="form-control premium-input" placeholder="PIN Code" required></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 px-3 px-md-3 mt-0 mt-md-4">
+                    <div class="sticky-order-summary" style="top: 100px; position: sticky; z-index: 10;">
+                        
+                        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+                            <h6 class="fw-bold mb-3 text-dark"><i class="bi bi-tag text-teal me-2"></i>Apply Promo Code</h6>
+                            <div class="input-group promo-wrapper rounded-3 overflow-hidden border">
+                                <input type="text" id="couponInput" class="form-control border-0 shadow-none px-3 py-2 bg-light text-dark" placeholder="Enter 'SAVE10'">
+                                <button class="btn btn-teal px-4 fw-medium" type="button" id="btnApplyCoupon">Apply</button>
+                            </div>
+                            <div id="couponMessage" class="small mt-2 d-none fw-medium"></div>
+                        </div>
+
+                        <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden mb-5 mb-md-0">
+                            <div class="p-4 border-bottom bg-light bg-opacity-50">
+                                <h5 class="fw-bold mb-0 text-dark">Order Summary</h5>
+                                <p class="text-muted small mb-0 mt-1" id="selectedItemsText">0 items selected</p>
+                            </div>
+                            <div class="p-4">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">Subtotal</span>
+                                    <span class="fw-medium text-dark" id="summarySubtotal">$0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">Delivery Charges</span>
+                                    <span class="fw-medium text-dark" id="summaryDelivery">$0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 d-none" id="discountRow">
+                                    <span class="text-teal">Discount (10%)</span>
+                                    <span class="fw-medium text-teal" id="summaryDiscount">-$0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span class="text-muted">Tax/GST (8%)</span>
+                                    <span class="fw-medium text-dark" id="summaryTax">$0.00</span>
+                                </div>
+                                <div class="border-top pt-3 d-flex justify-content-between align-items-center mb-4">
+                                    <span class="fw-bold fs-5 text-dark">Total</span>
+                                    <span class="fw-bold fs-3 text-teal" id="summaryTotal">$0.00</span>
+                                </div>
+
+                                <div id="checkoutWarning" class="alert alert-warning py-2 small border-0 bg-warning bg-opacity-10 text-dark fw-medium rounded-3">
+                                    <i class="bi bi-exclamation-triangle me-1"></i> Please select at least one product to continue.
+                                </div>
+
+                                <button type="submit" id="placeOrderBtn" class="btn btn-teal w-100 py-3 rounded-3 fw-bold fs-6 shadow-sm place-order-btn d-flex justify-content-center align-items-center" disabled>
+                                    Proceed to Checkout <i class="bi bi-lock-fill ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </main>
+
+    <footer class="bg-white border-top pt-5 pb-3 mt-auto">
+        <div class="container-fluid px-3 px-md-4 px-xl-5">
+            <div class="row gy-4 mb-4 border-bottom pb-4">
+                <div class="col-lg-4 col-md-12 pe-lg-5">
+                    <img src="../IMG/HC-Text-Logo.png" alt="Hiva Logo" class="mb-3 brand-logo">
+                    <p class="text-muted small lh-lg mb-4">Hiva Creation is your trusted partner for premium home and kitchen essentials. We provide top-quality B2B wholesale products with secure checkout and fast delivery.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted fs-5 hover-teal"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-muted fs-5 hover-teal"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-muted fs-5 hover-teal"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-muted fs-5 hover-teal"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="fw-bold mb-3 text-dark">Shop</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Kitchen Tools</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Cookware</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Home Decor</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="fw-bold mb-3 text-dark">Support</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Track Order</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Shipping Policy</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">Returns & Refunds</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none footer-link">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <h6 class="fw-bold mb-3 text-dark">Contact Us</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-3 text-muted">
+                        <li class="d-flex gap-2"><i class="bi bi-geo-alt-fill text-teal mt-1"></i> 123, Business Hub, Ring Road, Surat, Gujarat - 395002</li>
+                        <li class="d-flex gap-2"><i class="bi bi-telephone-fill text-teal"></i> +91 98765 43210</li>
+                        <li class="d-flex gap-2"><i class="bi bi-envelope-fill text-teal"></i> support@hivacreation.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center">
+                <p class="text-muted small mb-0">© 2026 Hiva Creation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../JS/Cart.js"></script>
+</body>
+</html>
